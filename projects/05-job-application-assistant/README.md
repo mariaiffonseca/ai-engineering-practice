@@ -1,4 +1,4 @@
-# 06 · Job application assistant
+# 05 · Job application assistant
 
 **Estimated time: 12 to 15 hours · Topics: LangGraph, MCP, structured outputs, hybrid RAG, CI evaluation, observability, FastAPI, Docker**
 

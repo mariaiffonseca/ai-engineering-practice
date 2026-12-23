@@ -10,10 +10,9 @@ The projects are listed in the order they make sense: each one builds on the pre
 | --- | --- | --- | --- |
 | 01 | [Summarizing documents with the Claude API](projects/01-llm-summarizer/) | API, system prompts, streaming, tokens | 2 h |
 | 02 | [Tool use](projects/02-llm-tool-use/) | Tools, JSON Schema | 2 h |
-| 03 | [Question answering over a thesis (RAG)](projects/03-rag-thesis-qa/) | Chunking, embeddings, citations | 4 h |
-| 04 | [Evaluating the RAG system](projects/04-rag-evaluation/) | Hit rate, LLM-as-judge | 2 h |
-| 05 | [RAG over insurance policy terms on Azure](projects/05-rag-insurance-azure/) | Azure AI Search, Microsoft Foundry | 4 to 6 h |
-| 06 | [Job application assistant](projects/06-job-application-assistant/) | LangGraph, MCP, CI evaluation, Docker | 12 to 15 h |
+| 03 | [Question answering over a thesis (RAG), with evaluation](projects/03-rag-thesis-qa/) | Chunking, embeddings, citations, hit rate, LLM-as-judge | 6 h |
+| 04 | [RAG over insurance policy terms on Azure](projects/04-rag-insurance-azure/) | Azure AI Search, Microsoft Foundry | 4 to 6 h |
+| 05 | [Job application assistant](projects/05-job-application-assistant/) | LangGraph, MCP, CI evaluation, Docker | 12 to 15 h |
 
 ## Daily practice
 

@@ -1,10 +1,10 @@
-# 05 · RAG over insurance policy terms on Azure
+# 04 · RAG over insurance policy terms on Azure
 
 **Estimated time: 4 to 6 hours · Topics: Azure AI Search, Microsoft Foundry, hybrid search, content filters**
 
 ## Goal
 
-Take the RAG system from projects 03 and 04 to the cloud, using the services that companies on Microsoft Azure ask for. An assistant that answers questions about public insurance policy terms, citing the clause and the page, using Azure AI Search and a model in Microsoft Foundry.
+Take the RAG system from project 03 to the cloud, using the services that companies on Microsoft Azure ask for. An assistant that answers questions about public insurance policy terms, citing the clause and the page, using Azure AI Search and a model in Microsoft Foundry.
 
 ## Before starting
 
