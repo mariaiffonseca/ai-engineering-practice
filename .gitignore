@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/private/
+*.pdf
+
+# Local only, not published
+system-design/
+interview-prep/
