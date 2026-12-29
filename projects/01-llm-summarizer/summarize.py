@@ -11,6 +11,7 @@ import sys
 from dotenv import load_dotenv
 from pathlib import Path
 
+# USD per million tokens
 INPUT_PRICE = 2.00
 OUTPUT_PRICE = 10.00
 
@@ -19,15 +20,12 @@ load_dotenv(".env")
 client = anthropic.Anthropic()
 
 if len(sys.argv) != 2:
-    sys.exit("Usage: python3 <python file pth>.py <chapter path>.txt")
+    sys.exit("Usage: python3 summarize.py <chapter.txt>")
 
 
 # read the file path from command line arguments (.txt file)
 chapter_path = sys.argv[1]
 chapter = Path(chapter_path).read_text(encoding="utf-8")
-
-
-#print(len(chapter))
 
 system_prompt = """
 You're a senior data scientist specialized in analyzing data from aircraft systems. 
@@ -53,7 +51,7 @@ with client.messages.stream(
     max_tokens = 2048,
     system = system_prompt,
     messages = [{"role": "user", "content": f"<chapter>\n{chapter}\n</chapter>\n\nSummarize this chapter."}],
-    output_config = {"effort": "low"}
+    output_config = {"effort": "high"}
 ) as stream:
     for text in stream.text_stream:
         print(text, end="", flush=True)

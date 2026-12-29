@@ -17,16 +17,16 @@ Build a first LLM application: a Python script that reads a chapter of my master
 ## Steps
 
 1. `pip install anthropic python-dotenv` and create `summarize.py`.
-2. Send the chapter with a system prompt that sets the role ("you are a scientific reviewer") and the output format: title, 3 contributions, method, limitations.
+2. Send the chapter with a system prompt that sets the role ("you are a scientific reviewer") and the output format: title, method, limitations.
 3. Stream the response to the terminal.
 4. At the end, print input and output tokens (`response.usage`) and the approximate cost.
 5. Try two `effort` levels (`output_config`) and two different system prompts. Write down the differences in `NOTES.md`. Recent Claude models no longer use `temperature`, so learn it as theory only.
 
 ## Done when
 
-- [ ] `python summarize.py data/private/chapter.txt` returns the summary in the requested format.
-- [ ] `NOTES.md` compares at least 2 prompt variants and 2 `effort` levels.
-- [ ] No keys or PDFs are in the repository.
+- [x] `python summarize.py data/private/chapter.txt` returns the summary in the requested format.
+- [x] `NOTES.md` compares at least 2 prompt variants and 2 `effort` levels.
+- [x] No keys or PDFs are in the repository.
 
 ## Interview questions this prepares for
 
