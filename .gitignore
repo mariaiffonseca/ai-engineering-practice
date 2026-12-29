@@ -3,7 +3,7 @@
 __pycache__/
 *.pyc
 .DS_Store
-data/private/
+**/data/private/
 *.pdf
 
 # Local only, not published

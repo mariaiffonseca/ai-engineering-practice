@@ -1,6 +1,6 @@
 # 02 · Tool use
 
-**Estimated time: 2 hours · Topics: tool use, JSON Schema, the tool loop**
+**Estimated time: 2.5 hours · Topics: tool use, JSON Schema, the tool loop**
 
 ## Goal
 
@@ -8,7 +8,7 @@ Give the model a tool that it decides when to call: a function that searches a l
 
 ## Before starting
 
-- Tool use section of the course [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api).
+- [Claude Platform 101](https://academy.claude.com/courses/claude-platform-101): lessons 4 to 6 (agent loop, tool use, thinking).
 - Create `data/jobs.json` with 10 sample jobs: company, title, location, work mode (remote/hybrid), seniority, link.
 
 ## Steps

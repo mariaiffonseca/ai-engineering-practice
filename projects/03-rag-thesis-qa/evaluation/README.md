@@ -1,10 +1,15 @@
 # Evaluating the RAG system
 
-**Estimated time: 2 hours · Topics: RAG evaluation, hit rate, LLM-as-judge**
+**Estimated time: 4.5 hours · Topics: RAG evaluation, hit rate, LLM-as-judge**
 
 ## Goal
 
 Measure whether the RAG system in [this project](../) works, instead of relying on "it looks fine".
+
+## Before starting
+
+- [Introduction to evals](https://academy.claude.com/courses/introduction-to-evals): lessons 2 and 3.
+- [Contextual retrieval](https://www.anthropic.com/engineering/contextual-retrieval), before step 5. The article is from 2024: the ideas still apply, but the models it names are old.
 
 ## Steps
 
