@@ -9,3 +9,6 @@ __pycache__/
 # Local only, not published
 system-design/
 interview-prep/
+
+# Claude Code local files
+.claude/
