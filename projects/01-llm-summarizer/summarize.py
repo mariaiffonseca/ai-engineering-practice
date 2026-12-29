@@ -11,6 +11,9 @@ import sys
 from dotenv import load_dotenv
 from pathlib import Path
 
+INPUT_PRICE = 2.00
+OUTPUT_PRICE = 10.00
+
 load_dotenv(".env")
 
 client = anthropic.Anthropic()
@@ -46,12 +49,18 @@ All your answers should be written in a clear and concise manner, avoiding unnec
 """
 
 with client.messages.stream(
-    model="claude-sonnet-5",
-    max_tokens=2048,
-    system=system_prompt,
-    messages=[{"role": "user", "content": f"<chapter>\n{chapter}\n</chapter>\n\nSummarize this chapter."}],
+    model = "claude-sonnet-5",
+    max_tokens = 2048,
+    system = system_prompt,
+    messages = [{"role": "user", "content": f"<chapter>\n{chapter}\n</chapter>\n\nSummarize this chapter."}],
+    output_config = {"effort": "low"}
 ) as stream:
     for text in stream.text_stream:
         print(text, end="", flush=True)
 
     response = stream.get_final_message()
+
+
+cost = (response.usage.input_tokens * INPUT_PRICE + response.usage.output_tokens * OUTPUT_PRICE) / 1_000_000
+print(f"\n\ninput_tokens: {response.usage.input_tokens}, output_tokens: {response.usage.output_tokens}")
+print(f"\n\nCost: ${cost:.4f}")
