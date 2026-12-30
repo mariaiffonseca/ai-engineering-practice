@@ -1,4 +1,5 @@
 import anthropic
+import json
 from dotenv import load_dotenv
 
 load_dotenv(".env")
@@ -33,6 +34,20 @@ tools = [
     }
 ]
 
-def search_jobs(work_mode, seniority, keyword):
-    return
+def search_jobs(work_mode = None, seniority = None, keyword = None):
+    with open("data/jobs.json", encoding="utf-8") as f:
+        jobs = json.load(f)
 
+    results = []
+    for job in jobs:
+        if work_mode and job["work_mode"] != work_mode:
+            continue
+        if seniority and job["seniority"] != seniority:
+            continue
+        if keyword and keyword.lower() not in job["title"].lower():
+            continue
+        results.append(job)
+
+    return results
+
+print(search_jobs(work_mode="remote", seniority="junior", keyword="data"))
