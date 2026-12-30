@@ -1,0 +1,38 @@
+import anthropic
+from dotenv import load_dotenv
+
+load_dotenv(".env")
+client = anthropic.Anthropic()
+
+# The tools array tells Claude what's available:
+# a name, a description, and a JSON schema for the inputs.
+tools = [
+    {
+        "name": "search_jobs",
+        "description": "Search a list of job postings. Returns the jobs that match all the given filters. Omit a filter to not restrict by it.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "work_mode": {
+                    "type": "string",
+                    "enum": ["remote", "hybrid", "onsite"],
+                    "description": "Where the work is done.",
+                },
+                "seniority": {
+                    "type": "string",
+                    "enum": ["junior", "mid", "senior"],
+                    "description": "The seniority level of the position.",
+                },
+                "keyword": {
+                    "type": "string",
+                    "description": "A keyword to search for in the job title or description.",
+                }
+            },
+            "required": [],
+        },
+    }
+]
+
+def search_jobs(work_mode, seniority, keyword):
+    return
+

@@ -1,0 +1,12 @@
+[
+  {"id": 1, "company": "Atlantic Data Labs", "title": "Junior Data Scientist", "location": "Lisbon, Portugal", "work_mode": "remote", "seniority": "junior", "link": "https://example.com/jobs/1"},
+  {"id": 2, "company": "Douro Analytics", "title": "Junior Data Analyst", "location": "Porto, Portugal", "work_mode": "remote", "seniority": "junior", "link": "https://example.com/jobs/2"},
+  {"id": 3, "company": "Sample Insurance Co", "title": "Junior Data Engineer", "location": "Lisbon, Portugal", "work_mode": "hybrid", "seniority": "junior", "link": "https://example.com/jobs/3"},
+  {"id": 4, "company": "Mobile Works Demo", "title": "Junior Android Developer", "location": "Braga, Portugal", "work_mode": "remote", "seniority": "junior", "link": "https://example.com/jobs/4"},
+  {"id": 5, "company": "Example AI Studio", "title": "AI Engineer", "location": "Lisbon, Portugal", "work_mode": "hybrid", "seniority": "mid", "link": "https://example.com/jobs/5"},
+  {"id": 6, "company": "Northwind Retail Demo", "title": "Data Scientist", "location": "Madrid, Spain", "work_mode": "remote", "seniority": "mid", "link": "https://example.com/jobs/6"},
+  {"id": 7, "company": "Tejo Cloud Demo", "title": "Machine Learning Engineer", "location": "Coimbra, Portugal", "work_mode": "remote", "seniority": "mid", "link": "https://example.com/jobs/7"},
+  {"id": 8, "company": "Sample Bank Group", "title": "Senior Data Engineer", "location": "Porto, Portugal", "work_mode": "hybrid", "seniority": "senior", "link": "https://example.com/jobs/8"},
+  {"id": 9, "company": "Example Health Tech", "title": "Senior Machine Learning Engineer", "location": "Berlin, Germany", "work_mode": "remote", "seniority": "senior", "link": "https://example.com/jobs/9"},
+  {"id": 10, "company": "Demo Logistics", "title": "Senior Backend Developer", "location": "Aveiro, Portugal", "work_mode": "hybrid", "seniority": "senior", "link": "https://example.com/jobs/10"}
+]
