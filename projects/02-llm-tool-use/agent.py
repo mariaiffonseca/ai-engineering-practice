@@ -35,7 +35,7 @@ tools = [
 ]
 
 def search_jobs(work_mode = None, seniority = None, keyword = None):
-    with open("data/jobs.json", encoding="utf-8") as f:
+    with open("data/jobs.json", encoding = "utf-8") as f:
         jobs = json.load(f)
 
     results = []
@@ -50,4 +50,16 @@ def search_jobs(work_mode = None, seniority = None, keyword = None):
 
     return results
 
-print(search_jobs(work_mode="remote", seniority="junior", keyword="data"))
+def run_tool(name, tool_input):
+    if name == "search_jobs":
+        return search_jobs(
+            work_mode = tool_input.get("work_mode"),
+            seniority = tool_input.get("seniority"),
+            keyword = tool_input.get("keyword")
+        )
+    raise ValueError(f"Unknown tool: {name}")
+
+messages = [
+    {"role": "user", "content": "Which junior remote data jobs are there?"},
+    {"role": "user", "content": "Which senior remote ai jobs are there?"}
+]
