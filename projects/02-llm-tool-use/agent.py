@@ -26,7 +26,7 @@ tools = [
                 },
                 "keyword": {
                     "type": "string",
-                    "description": "A keyword to search for in the job title or description.",
+                    "description": "Word or phrase to look for in the job title (exact text match, no synonyms). If a search returns nothing, try related terms, e.g. 'machine learning' for 'AI'.",
                 }
             },
             "required": [],
@@ -61,51 +61,65 @@ def run_tool(name, tool_input):
 
 messages = [
     {"role": "user", "content": "Which junior remote data jobs are there?"},
-    {"role": "user", "content": "Which senior remote ai jobs are there?"}
+    {"role": "user", "content": "Which senior remote ai jobs are there?"},
+    {"role": "user", "content": "What is RAG?"}
 ]
 
-# The agent loop. Each iteration sends messages to Claude
-# and switches on the response's stop reason.
-while True:
-    response = client.messages.create(
-        model = "claude-sonnet-5",
-        max_tokens = 1024,
-        tools = tools,
-        messages = messages
-    )
+def ask(question):
+    messages = [{"role": "user", "content": question}]
 
-    print(f"Stop reason: {response.stop_reason}")
+    # The agent loop. Each iteration sends messages to Claude
+    # and switches on the response's stop reason.
+    while True:
+        response = client.messages.create(
+            model = "claude-sonnet-5",
+            max_tokens = 1024,
+            tools = tools,
+            messages = messages
+        )
 
-    if response.stop_reason == "end_turn":
-        # Claude is done. Print the final text and break.
-        for block in response.content:
-            if block.type == "text":
-                print(block.text)
-        break
+        print(f"Stop reason: {response.stop_reason}")
 
-    elif response.stop_reason == "tool_use":
-        # Find the tool use blocks in the response and run each one.
-        tool_results = []
-        for block in response.content:
-            if block.type == "tool_use":
-                result = run_tool(block.name, block.input)
-                print(f"Tool call: {block.name} {block.input} -> {result}")
-                tool_results.append(
-                    {
-                        "type": "tool_result",
-                        "tool_use_id": block.id,
-                        "content": result,
-                    }
-                )
+        if response.stop_reason == "end_turn":
+            # Claude is done. Print the final text and break.
+            for block in response.content:
+                if block.type == "text":
+                    print(block.text)
+            break
 
-        # Push the assistant's response and our tool results
-        # back into messages, then loop again so Claude can answer.
-        messages.append({"role": "assistant", "content": response.content})
-        messages.append({"role": "user", "content": tool_results})
+        elif response.stop_reason == "tool_use":
+            # Find the tool use blocks in the response and run each one.
+            tool_results = []
+            for block in response.content:
+                if block.type == "tool_use":
+                    result = run_tool(block.name, block.input)
+                    print(f"Tool call: {block.name} {block.input} -> {result}")
+                    tool_results.append(
+                        {
+                            "type": "tool_result",
+                            "tool_use_id": block.id,
+                            "content": result,
+                        }
+                    )
 
-    else:
-        # Any other stop reason, such as max_tokens or refusal.
-        # Nothing in messages has changed, so stop here. Looping
-        # again would pay for the same request over and over.
-        print(f"Stopped early: {response.stop_reason}")
-        break
+            # Push the assistant's response and our tool results
+            # back into messages, then loop again so Claude can answer.
+            messages.append({"role": "assistant", "content": response.content})
+            messages.append({"role": "user", "content": tool_results})
+
+        else:
+            # Any other stop reason, such as max_tokens or refusal.
+            # Nothing in messages has changed, so stop here. Looping
+            # again would pay for the same request over and over.
+            print(f"Stopped early: {response.stop_reason}")
+            break
+
+questions = [
+    "Which junior remote data jobs are there?",
+    "Which senior remote ai jobs are there?",
+    "What is RAG?"
+]
+
+for question in questions:
+    print(f"\n=== {question}")
+    ask(question)
