@@ -120,15 +120,24 @@ def ask(question):
             tool_results = []
             for block in response.content:
                 if block.type == "tool_use":
-                    result = run_tool(block.name, block.input)
+                    try:
+                        result = run_tool(block.name, block.input)
+                        isError = False
+                    except Exception as e:
+                        print(f"Error occurred while running tool {block.name}: {e}")
+                        result = json.dumps({"error": str(e)})
+                        isError = True
+                    
                     print(f"Tool call: {block.name} {block.input} -> {result}")
                     tool_results.append(
                         {
                             "type": "tool_result",
                             "tool_use_id": block.id,
                             "content": result,
+                            "is_error": isError
                         }
                     )
+
 
             # Push the assistant's response and our tool results
             # back into messages, then loop again so Claude can answer.
@@ -147,7 +156,8 @@ questions = [
     "Which senior remote ai jobs are there?",
     "What is RAG?",
     "Is it hard to find a junior job?",
-    "What are the requirements for the senior remote machine learning job?"
+    "What are the requirements for the senior remote machine learning job?",
+    "Give me the details of job 99."
 ]
 
 for question in questions:
