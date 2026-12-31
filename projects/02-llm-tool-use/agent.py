@@ -59,12 +59,6 @@ def run_tool(name, tool_input):
         ), ensure_ascii = False)
     raise ValueError(f"Unknown tool: {name}")
 
-messages = [
-    {"role": "user", "content": "Which junior remote data jobs are there?"},
-    {"role": "user", "content": "Which senior remote ai jobs are there?"},
-    {"role": "user", "content": "What is RAG?"}
-]
-
 def ask(question):
     messages = [{"role": "user", "content": question}]
 
@@ -117,7 +111,8 @@ def ask(question):
 questions = [
     "Which junior remote data jobs are there?",
     "Which senior remote ai jobs are there?",
-    "What is RAG?"
+    "What is RAG?",
+    "Is it hard to find a junior job?"
 ]
 
 for question in questions:
