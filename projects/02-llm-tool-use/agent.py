@@ -50,6 +50,20 @@ def search_jobs(work_mode = None, seniority = None, keyword = None):
 
     return results
 
+def job_details(job_id):
+    with open("data/jobs.json", encoding = "utf-8") as f:
+        jobs = json.load(f)
+
+    for job in jobs:
+        if job["id"] == job_id:
+            return job
+
+    raise ValueError(f"Job not found: {job_id}")
+
+print("=== Job search agent ===")
+print(job_details(9))
+print(job_details(99))
+
 def run_tool(name, tool_input):
     if name == "search_jobs":
         return json.dumps(search_jobs(
@@ -57,6 +71,9 @@ def run_tool(name, tool_input):
             seniority = tool_input.get("seniority"),
             keyword = tool_input.get("keyword")
         ), ensure_ascii = False)
+    elif name == "job_details":
+        job = job_details(tool_input.get("job_id"))
+        return json.dumps(job, ensure_ascii = False)
     raise ValueError(f"Unknown tool: {name}")
 
 def ask(question):
