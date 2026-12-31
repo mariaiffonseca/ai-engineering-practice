@@ -1,6 +1,6 @@
 # Notes
 
-Model: claude-sonnet-5. Data: 10 sample jobs in `data/jobs.json`. One tool: `search_jobs(work_mode, seniority, keyword)`.
+Model: claude-sonnet-5. Data: 10 sample jobs in `data/jobs.json`. Two tools: `search_jobs(work_mode, seniority, keyword)` and `job_details(job_id)`. The first two tests below were done with `search_jobs` only.
 
 ## When does the model call the tool?
 
@@ -30,6 +30,22 @@ Only the description changed, not the function.
 
 - One question can take several rounds: `tool_use`, `tool_use`, `end_turn`. That is why the loop is a `while True`.
 - One response can ask for several tool calls. In one run, "machine learning" and "artificial intelligence" were requested together. The loop has to run all of them and send all the results back in one message.
+
+## Chaining two tools
+
+Question: "What are the requirements for the senior remote machine learning job?" (1 run)
+
+1. `search_jobs` returned a summary of job 9, including its `id`.
+2. `job_details` used that `id` and returned the full posting.
+3. The answer listed the four requirements correctly.
+
+The order is not in the code: the model worked it out from the question and the tool descriptions. For this to make sense, `search_jobs` returns only a summary. If it returned the full posting, there would be no reason to call `job_details`. A summary also uses fewer input tokens.
+
+## Tool errors
+
+`job_details` raises a `ValueError` when the id does not exist. The loop catches it and sends the message back in the `tool_result` with `is_error: True`, so the program does not stop and the model can react.
+
+The `tool_result` has to be sent in both cases, success or error, because every `tool_use` needs a matching `tool_result`.
 
 ## Limits of this test
 
