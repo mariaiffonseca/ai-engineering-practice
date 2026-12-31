@@ -5,6 +5,9 @@ from dotenv import load_dotenv
 load_dotenv(".env")
 client = anthropic.Anthropic()
 
+MODEL = "claude-sonnet-5"
+JOBS_FILE = "data/jobs.json"
+
 # The tools array tells Claude what's available:
 # a name, a description, and a JSON schema for the inputs.
 tools = [
@@ -16,7 +19,7 @@ tools = [
             "properties": {
                 "work_mode": {
                     "type": "string",
-                    "enum": ["remote", "hybrid", "onsite"],
+                    "enum": ["remote", "hybrid"],
                     "description": "Where the work is done.",
                 },
                 "seniority": {
@@ -48,9 +51,12 @@ tools = [
     }
 ]
 
+def load_jobs():
+    with open(JOBS_FILE, encoding = "utf-8") as f:
+        return json.load(f)
+
 def search_jobs(work_mode = None, seniority = None, keyword = None):
-    with open("data/jobs.json", encoding = "utf-8") as f:
-        jobs = json.load(f)
+    jobs = load_jobs()
 
     results = []
     for job in jobs:
@@ -72,8 +78,7 @@ def search_jobs(work_mode = None, seniority = None, keyword = None):
     return results
 
 def job_details(job_id):
-    with open("data/jobs.json", encoding = "utf-8") as f:
-        jobs = json.load(f)
+    jobs = load_jobs()
 
     for job in jobs:
         if job["id"] == job_id:
@@ -100,7 +105,7 @@ def ask(question):
     # and switches on the response's stop reason.
     while True:
         response = client.messages.create(
-            model = "claude-sonnet-5",
+            model = MODEL,
             max_tokens = 1024,
             tools = tools,
             messages = messages
@@ -122,11 +127,11 @@ def ask(question):
                 if block.type == "tool_use":
                     try:
                         result = run_tool(block.name, block.input)
-                        isError = False
+                        is_error = False
                     except Exception as e:
                         print(f"Error occurred while running tool {block.name}: {e}")
                         result = json.dumps({"error": str(e)})
-                        isError = True
+                        is_error = True
                     
                     print(f"Tool call: {block.name} {block.input} -> {result}")
                     tool_results.append(
@@ -134,7 +139,7 @@ def ask(question):
                             "type": "tool_result",
                             "tool_use_id": block.id,
                             "content": result,
-                            "is_error": isError
+                            "is_error": is_error
                         }
                     )
 
@@ -160,6 +165,7 @@ questions = [
     "Give me the details of job 99."
 ]
 
-for question in questions:
-    print(f"\n=== {question}")
-    ask(question)
+if __name__ == "__main__":
+    for question in questions:
+        print(f"\n=== {question}")
+        ask(question)
