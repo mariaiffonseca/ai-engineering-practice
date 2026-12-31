@@ -1,12 +1,169 @@
 [
-  {"id": 1, "company": "Atlantic Data Labs", "title": "Junior Data Scientist", "location": "Lisbon, Portugal", "work_mode": "remote", "seniority": "junior", "link": "https://example.com/jobs/1"},
-  {"id": 2, "company": "Douro Analytics", "title": "Junior Data Analyst", "location": "Porto, Portugal", "work_mode": "remote", "seniority": "junior", "link": "https://example.com/jobs/2"},
-  {"id": 3, "company": "Sample Insurance Co", "title": "Junior Data Engineer", "location": "Lisbon, Portugal", "work_mode": "hybrid", "seniority": "junior", "link": "https://example.com/jobs/3"},
-  {"id": 4, "company": "Mobile Works Demo", "title": "Junior Android Developer", "location": "Braga, Portugal", "work_mode": "remote", "seniority": "junior", "link": "https://example.com/jobs/4"},
-  {"id": 5, "company": "Example AI Studio", "title": "AI Engineer", "location": "Lisbon, Portugal", "work_mode": "hybrid", "seniority": "mid", "link": "https://example.com/jobs/5"},
-  {"id": 6, "company": "Northwind Retail Demo", "title": "Data Scientist", "location": "Madrid, Spain", "work_mode": "remote", "seniority": "mid", "link": "https://example.com/jobs/6"},
-  {"id": 7, "company": "Tejo Cloud Demo", "title": "Machine Learning Engineer", "location": "Coimbra, Portugal", "work_mode": "remote", "seniority": "mid", "link": "https://example.com/jobs/7"},
-  {"id": 8, "company": "Sample Bank Group", "title": "Senior Data Engineer", "location": "Porto, Portugal", "work_mode": "hybrid", "seniority": "senior", "link": "https://example.com/jobs/8"},
-  {"id": 9, "company": "Example Health Tech", "title": "Senior Machine Learning Engineer", "location": "Berlin, Germany", "work_mode": "remote", "seniority": "senior", "link": "https://example.com/jobs/9"},
-  {"id": 10, "company": "Demo Logistics", "title": "Senior Backend Developer", "location": "Aveiro, Portugal", "work_mode": "hybrid", "seniority": "senior", "link": "https://example.com/jobs/10"}
+  {
+    "id": 1,
+    "company": "Atlantic Data Labs",
+    "title": "Junior Data Scientist",
+    "location": "Lisbon, Portugal",
+    "work_mode": "remote",
+    "seniority": "junior",
+    "link": "https://example.com/jobs/1",
+    "description": "Build and evaluate forecasting models for energy consumption data.",
+    "requirements": [
+      "Python",
+      "pandas",
+      "scikit-learn",
+      "SQL"
+    ],
+    "salary": "24000-29000 EUR/year"
+  },
+  {
+    "id": 2,
+    "company": "Douro Analytics",
+    "title": "Junior Data Analyst",
+    "location": "Porto, Portugal",
+    "work_mode": "remote",
+    "seniority": "junior",
+    "link": "https://example.com/jobs/2",
+    "description": "Create dashboards and weekly reports for the sales team.",
+    "requirements": [
+      "SQL",
+      "Power BI",
+      "Excel"
+    ],
+    "salary": "20000-25000 EUR/year"
+  },
+  {
+    "id": 3,
+    "company": "Sample Insurance Co",
+    "title": "Junior Data Engineer",
+    "location": "Lisbon, Portugal",
+    "work_mode": "hybrid",
+    "seniority": "junior",
+    "link": "https://example.com/jobs/3",
+    "description": "Maintain the data pipelines that feed claims reporting.",
+    "requirements": [
+      "Python",
+      "SQL",
+      "Airflow"
+    ],
+    "salary": "23000-28000 EUR/year"
+  },
+  {
+    "id": 4,
+    "company": "Mobile Works Demo",
+    "title": "Junior Android Developer",
+    "location": "Braga, Portugal",
+    "work_mode": "remote",
+    "seniority": "junior",
+    "link": "https://example.com/jobs/4",
+    "description": "Develop new features for a food delivery app.",
+    "requirements": [
+      "Kotlin",
+      "Jetpack Compose",
+      "Git"
+    ],
+    "salary": "21000-26000 EUR/year"
+  },
+  {
+    "id": 5,
+    "company": "Example AI Studio",
+    "title": "AI Engineer",
+    "location": "Lisbon, Portugal",
+    "work_mode": "hybrid",
+    "seniority": "mid",
+    "link": "https://example.com/jobs/5",
+    "description": "Build LLM features, including RAG over internal documents.",
+    "requirements": [
+      "Python",
+      "LLM APIs",
+      "RAG",
+      "Docker"
+    ],
+    "salary": "38000-48000 EUR/year"
+  },
+  {
+    "id": 6,
+    "company": "Northwind Retail Demo",
+    "title": "Data Scientist",
+    "location": "Madrid, Spain",
+    "work_mode": "remote",
+    "seniority": "mid",
+    "link": "https://example.com/jobs/6",
+    "description": "Design A/B tests and customer segmentation models.",
+    "requirements": [
+      "Python",
+      "SQL",
+      "Statistics",
+      "A/B testing"
+    ],
+    "salary": "36000-45000 EUR/year"
+  },
+  {
+    "id": 7,
+    "company": "Tejo Cloud Demo",
+    "title": "Machine Learning Engineer",
+    "location": "Coimbra, Portugal",
+    "work_mode": "remote",
+    "seniority": "mid",
+    "link": "https://example.com/jobs/7",
+    "description": "Deploy and monitor machine learning models in production.",
+    "requirements": [
+      "Python",
+      "MLflow",
+      "Docker",
+      "Kubernetes"
+    ],
+    "salary": "40000-50000 EUR/year"
+  },
+  {
+    "id": 8,
+    "company": "Sample Bank Group",
+    "title": "Senior Data Engineer",
+    "location": "Porto, Portugal",
+    "work_mode": "hybrid",
+    "seniority": "senior",
+    "link": "https://example.com/jobs/8",
+    "description": "Lead the migration of the data warehouse to the cloud.",
+    "requirements": [
+      "Python",
+      "Spark",
+      "Azure",
+      "Data modelling"
+    ],
+    "salary": "52000-65000 EUR/year"
+  },
+  {
+    "id": 9,
+    "company": "Example Health Tech",
+    "title": "Senior Machine Learning Engineer",
+    "location": "Berlin, Germany",
+    "work_mode": "remote",
+    "seniority": "senior",
+    "link": "https://example.com/jobs/9",
+    "description": "Lead the development of models that support medical image analysis.",
+    "requirements": [
+      "Python",
+      "PyTorch",
+      "Computer vision",
+      "MLOps"
+    ],
+    "salary": "80000-95000 EUR/year"
+  },
+  {
+    "id": 10,
+    "company": "Demo Logistics",
+    "title": "Senior Backend Developer",
+    "location": "Aveiro, Portugal",
+    "work_mode": "hybrid",
+    "seniority": "senior",
+    "link": "https://example.com/jobs/10",
+    "description": "Design the services that track shipments in real time.",
+    "requirements": [
+      "Java",
+      "Spring Boot",
+      "Kafka",
+      "PostgreSQL"
+    ],
+    "salary": "48000-60000 EUR/year"
+  }
 ]

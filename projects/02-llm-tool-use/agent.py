@@ -31,6 +31,20 @@ tools = [
             },
             "required": [],
         },
+    },
+    {
+        "name": "job_details",
+        "description": "Get details about a specific job posting.",
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "job_id": {
+                    "type": "integer",
+                    "description": "The ID of the job to retrieve details for. This value comes from search_jobs.",
+                }
+            },
+            "required": ["job_id"],
+        },
     }
 ]
 
@@ -46,7 +60,14 @@ def search_jobs(work_mode = None, seniority = None, keyword = None):
             continue
         if keyword and keyword.lower() not in job["title"].lower():
             continue
-        results.append(job)
+        results.append({
+            "id": job["id"],
+            "title": job["title"],
+            "company": job["company"],
+            "location": job["location"],
+            "work_mode": job["work_mode"],
+            "seniority": job["seniority"]
+        })
 
     return results
 
@@ -59,10 +80,6 @@ def job_details(job_id):
             return job
 
     raise ValueError(f"Job not found: {job_id}")
-
-print("=== Job search agent ===")
-print(job_details(9))
-print(job_details(99))
 
 def run_tool(name, tool_input):
     if name == "search_jobs":
@@ -129,7 +146,8 @@ questions = [
     "Which junior remote data jobs are there?",
     "Which senior remote ai jobs are there?",
     "What is RAG?",
-    "Is it hard to find a junior job?"
+    "Is it hard to find a junior job?",
+    "What are the requirements for the senior remote machine learning job?"
 ]
 
 for question in questions:
