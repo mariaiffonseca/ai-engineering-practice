@@ -21,9 +21,9 @@ Give the model a tool that it decides when to call: a function that searches a l
 
 ## Done when
 
-- [ ] The script answers "which junior remote data jobs are there?" using the tool.
-- [ ] It answers "what is RAG?" without calling the tool.
-- [ ] The loop handles tool errors (for example, an unknown id) and returns them to the model.
+- [x] The script answers "which junior remote data jobs are there?" using the tool.
+- [x] It answers "what is RAG?" without calling the tool.
+- [x] The loop handles tool errors (for example, an unknown id) and returns them to the model.
 
 ## Interview questions this prepares for
 
